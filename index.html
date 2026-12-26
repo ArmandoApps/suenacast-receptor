@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ArmandoApps">
+<meta name="copyright" content="(c) 2026 ArmandoApps">
+<title>SuenaCast</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1b1826; color: #f1eff8; font-family: "Segoe UI", Roboto, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  h1 { margin: 0 0 8px; font-size: 48px; font-weight: 600; }
+  p { margin: 0; color: #b8b4c6; font-size: 20px; }
+  footer { position: fixed; bottom: 24px; color: #b8b4c6; font-size: 14px; }
+  /* El reproductor de Google es obligatorio, pero aquí solo se usa su audio. */
+  cast-media-player { position: fixed; width: 1px; height: 1px; opacity: 0; }
+</style>
+</head>
+<body>
+<h1>SuenaCast</h1>
+<p>El audio de tu PC, en tus parlantes</p>
+<footer>SuenaCast · © 2026 ArmandoApps</footer>
+<cast-media-player></cast-media-player>
+<!-- Google pide cargar esta librería siempre desde su dirección, sin copiarla. -->
+<script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+<script src="receptor.js"></script>
+</body>
+</html>
