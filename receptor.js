@@ -40,9 +40,31 @@
     return null;
   });
 
+  // Canción que informa SuenaCast. Se cambian solo los datos que muestra el teléfono: el audio sigue
+  // igual. La carátula es una dirección del PC en la red local; por esta página no pasa.
+  var track = null;
+  function text(value) { return typeof value === 'string' ? value : ''; }
+  function showTrack() {
+    var media = player.getMediaInformation();
+    if (!track || !media) return;
+    var data = new messages.MusicTrackMediaMetadata();
+    data.title = text(track.title);
+    data.artist = text(track.artist);
+    data.albumName = text(track.album);
+    if (/^http:\/\//.test(text(track.image))) data.images = [new messages.Image(track.image)];
+    media.metadata = data;
+    player.setMediaInformation(media, true);
+  }
+  context.addCustomMessageListener(CHANNEL, function (event) {
+    if (!event.data || event.data.type !== 'TRACK') return;
+    track = event.data;
+    showTrack();
+  });
+
   // Al cargar el audio, la librería recalcula los botones: se vuelven a pedir.
   player.addEventListener(cast.framework.events.EventType.PLAYER_LOAD_COMPLETE, function () {
     player.setSupportedMediaCommands(supported, true);
+    showTrack(); // por si la canción llegó antes de que terminara de cargar
   });
 
   var options = new cast.framework.CastReceiverOptions();
