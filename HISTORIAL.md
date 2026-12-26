@@ -1,10 +1,11 @@
 # Historial del reproductor de SuenaCast
 
-Es una página web: no hay instaladores que guardar. El respaldo de cada versión es su etiqueta de git.
+Cada versión se guarda en `versiones/` como `suenacast-receptor-v<versión>-<código>.zip` (no va a git). Contiene
+solo lo que se publica: `index.html` y `receptor.js`.
 
-- **Volver a una versión anterior:** `git checkout v1.0.0 -- .`, luego un commit nuevo y `git push`.
-- **Sacar una versión nueva:** anota aquí los cambios, haz un commit y la etiqueta `v<versión>`, y `git push --tags`.
-  GitHub Pages se actualiza solo en unos minutos.
+- **Volver a una versión anterior:** sube a Cloudflare el `.zip` de esa versión.
+- **Sacar una versión nueva:** anota aquí los cambios, crea el `.zip` con esos dos archivos, súbelo en el proyecto
+  de Cloudflare con «Create a new deployment», y haz un commit con la etiqueta `v<versión>`.
 
 ## 1.0.0 · código 1 · 2026-12-26
 
