@@ -1,11 +1,12 @@
 # Historial del reproductor de SuenaCast
 
-Cada versión se guarda en `versiones/` como `suenacast-receptor-v<versión>-<código>.zip` (no va a git). Contiene
-solo lo que se publica: `index.html` y `receptor.js`.
+Se publica en GitLab Pages: al subir un cambio a `main`, GitLab actualiza la página solo (`.gitlab-ci.yml`).
+El respaldo de cada versión es su etiqueta de git; además, `versiones/` guarda un `.zip` con lo publicado
+(no va a git): `suenacast-receptor-v<versión>-<código>.zip`.
 
-- **Volver a una versión anterior:** sube a Cloudflare el `.zip` de esa versión.
-- **Sacar una versión nueva:** anota aquí los cambios, crea el `.zip` con esos dos archivos, súbelo en el proyecto
-  de Cloudflare con «Create a new deployment», y haz un commit con la etiqueta `v<versión>`.
+- **Volver a una versión anterior:** `git checkout v1.0.0 -- index.html receptor.js`, luego un commit nuevo y `git push`.
+- **Sacar una versión nueva:** anota aquí los cambios, crea el `.zip`, haz un commit con la etiqueta `v<versión>`
+  y sube todo con `git push --follow-tags`.
 
 ## 1.0.0 · código 1 · 2026-12-26
 

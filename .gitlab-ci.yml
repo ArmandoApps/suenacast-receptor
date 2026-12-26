@@ -1,0 +1,14 @@
+# Publica la página en GitLab Pages cada vez que se sube un cambio a la rama principal.
+# Solo se publican estos dos archivos.
+pages:
+  stage: deploy
+  image: alpine:latest
+  script:
+    - mkdir -p public
+    - cp index.html receptor.js public/
+  pages: true
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
