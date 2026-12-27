@@ -1,12 +1,13 @@
 # Historial del reproductor de SuenaCast
 
-Se publica en GitLab Pages: al subir un cambio a `main`, GitLab actualiza la página solo (`.gitlab-ci.yml`).
+Se publica en GitHub Pages (remoto `github`), que es la dirección que usan los parlantes. GitLab Pages (remoto `origin`,
+`.gitlab-ci.yml`) queda como respaldo. En ambos, al subir un cambio a `main` la página se actualiza sola.
 El respaldo de cada versión es su etiqueta de git; además, `versiones/` guarda un `.zip` con lo publicado
 (no va a git): `suenacast-receptor-v<versión>-<código>.zip`.
 
 - **Volver a una versión anterior:** `git checkout v1.0.0 -- index.html receptor.js`, luego un commit nuevo y `git push`.
 - **Sacar una versión nueva:** anota aquí los cambios, crea el `.zip`, haz un commit con la etiqueta `v<versión>`
-  y sube todo con `git push --follow-tags`.
+  y sube todo a los dos: `git push github main v<versión>` y `git push origin main v<versión>`.
 
 ## 1.1.0 · código 2 · 2026-12-26
 
