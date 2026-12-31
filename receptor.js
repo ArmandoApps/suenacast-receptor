@@ -1,4 +1,4 @@
-// Reproductor de SuenaCast para parlantes Google Cast.
+// Reproductor de SuenaCast para parlantes y TVs Google Cast.
 // El audio llega directo desde el PC por la red local. Los botones del teléfono no actúan sobre el
 // parlante: se avisa a SuenaCast en el PC, que pulsa la tecla multimedia correspondiente.
 (function () {
@@ -40,18 +40,72 @@
     return null;
   });
 
-  // Canción que informa SuenaCast. Se cambian solo los datos que muestra el teléfono: el audio sigue
-  // igual. La carátula es una dirección del PC en la red local; por esta página no pasa.
+  // Elementos de la pantalla (se ven en TVs y pantallas con navegador).
+  var titleEl = document.getElementById('track-title');
+  var artistEl = document.getElementById('track-artist');
+  var albumEl = document.getElementById('track-album');
+  var coverWrap = document.getElementById('cover-wrap');
+  var coverEl = document.getElementById('cover');
+
+  function setCoverVisible(visible) {
+    if (!coverWrap) return;
+    coverWrap.classList.toggle('visible', visible);
+    document.body.classList.toggle('no-cover', !visible);
+  }
+  if (coverEl) {
+    coverEl.addEventListener('load', function () { setCoverVisible(true); });
+    // Si la TV bloquea la imagen local o falla la red, oculta el recuadro para no mostrar un ícono roto.
+    coverEl.addEventListener('error', function () { setCoverVisible(false); });
+  }
+
+  // Canción que informa SuenaCast. Se cambian los datos en el teléfono y también en la pantalla de la TV:
+  // el audio sigue igual. La carátula es una dirección del PC en la red local; por esta página no pasa.
   var track = null;
-  function text(value) { return typeof value === 'string' ? value : ''; }
+  var currentCover = '';
+  function text(value) { return typeof value === 'string' ? value.trim() : ''; }
+  function validImage(url) { return /^https?:\/\//.test(url) ? url : ''; }
+
+  function renderScreen() {
+    if (!titleEl || !artistEl || !albumEl) return;
+    var title = track ? text(track.title) : '';
+    var artist = track ? text(track.artist) : '';
+    var album = track ? text(track.album) : '';
+    var image = track ? validImage(text(track.image)) : '';
+    // Cuando ningún programa informa una canción, SuenaCast manda «Audio de <PC>» con artista «SuenaCast».
+    var isRealTrack = title && !(artist === 'SuenaCast' && !album && !image);
+    document.body.classList.toggle('has-track', !!isRealTrack);
+    if (!isRealTrack) {
+      currentCover = '';
+      if (coverEl) coverEl.removeAttribute('src');
+      setCoverVisible(false);
+      return;
+    }
+    titleEl.textContent = title;
+    artistEl.textContent = artist;
+    artistEl.style.display = artist ? '' : 'none';
+    albumEl.textContent = album;
+    albumEl.style.display = album ? '' : 'none';
+    if (!coverEl || !image) {
+      currentCover = '';
+      if (coverEl) coverEl.removeAttribute('src');
+      setCoverVisible(false);
+    } else if (image !== currentCover) {
+      currentCover = image;
+      setCoverVisible(false);
+      coverEl.src = image;
+    }
+  }
+
   function showTrack() {
+    renderScreen();
     var media = player.getMediaInformation();
     if (!track || !media) return;
     var data = new messages.MusicTrackMediaMetadata();
     data.title = text(track.title);
     data.artist = text(track.artist);
     data.albumName = text(track.album);
-    if (/^http:\/\//.test(text(track.image))) data.images = [new messages.Image(track.image)];
+    var image = validImage(text(track.image));
+    if (image) data.images = [new messages.Image(image)];
     media.metadata = data;
     player.setMediaInformation(media, true);
   }

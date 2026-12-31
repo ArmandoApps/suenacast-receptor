@@ -9,6 +9,11 @@ El respaldo de cada versión es su etiqueta de git; además, `versiones/` guarda
 - **Sacar una versión nueva:** anota aquí los cambios, crea el `.zip`, haz un commit con la etiqueta `v<versión>`
   y sube todo a los dos: `git push github main v<versión>` y `git push origin main v<versión>`.
 
+## 1.2.0 · código 3 · 2026-12-31
+
+- Muestra en la pantalla (TVs) la canción, el artista, el álbum y la carátula que informa SuenaCast.
+- Si no hay canción o la imagen no se puede cargar, mantiene un diseño limpio sin íconos rotos.
+
 ## 1.1.0 · código 2 · 2026-12-26
 
 - Muestra en el teléfono la canción, el artista y la carátula que informa SuenaCast (1.6.0 o posterior).
