@@ -90,6 +90,8 @@
   var weatherCity = document.getElementById('weather-city');
 
   var track = null;
+  var lastWeather = null;
+  var display = { showClock: true, showSource: true, clockOnly: false, nightDim: false, tempUnit: 'C' };
   var currentCover = '';
   var currentTrackKey = '';
   var fadeTimer = null;
@@ -112,17 +114,33 @@
   }
 
   function renderWeather(data) {
+    lastWeather = data || null;
     if (!weatherEl || !weatherTemp || !weatherIcon || !weatherCity) return;
     if (!data || typeof data.temp !== 'number' || !isFinite(data.temp)) {
       weatherEl.classList.remove('visible');
       return;
     }
+    var temp = display.tempUnit === 'F' ? data.temp * 9 / 5 + 32 : data.temp;
     weatherIcon.textContent = text(data.icon);
-    weatherTemp.textContent = Math.round(data.temp) + '°';
+    weatherTemp.textContent = Math.round(temp) + '°' + (display.tempUnit === 'F' ? 'F' : '');
     var city = text(data.city);
     weatherCity.textContent = city;
     weatherCity.style.display = city ? '' : 'none';
     weatherEl.classList.add('visible');
+  }
+
+  function applyDisplay(data) {
+    if (!data) return;
+    if (typeof data.showClock === 'boolean') display.showClock = data.showClock;
+    if (typeof data.showSource === 'boolean') display.showSource = data.showSource;
+    if (typeof data.clockOnly === 'boolean') display.clockOnly = data.clockOnly;
+    if (typeof data.nightDim === 'boolean') display.nightDim = data.nightDim;
+    if (data.tempUnit === 'F' || data.tempUnit === 'C') display.tempUnit = data.tempUnit;
+    document.body.classList.toggle('hide-clock', !display.showClock);
+    document.body.classList.toggle('clock-only', display.clockOnly);
+    document.body.classList.toggle('night-dim', display.nightDim);
+    renderWeather(lastWeather);
+    renderScreen();
   }
 
   function applyTrackContent(title, artist, album, image) {
@@ -155,7 +173,7 @@
     document.body.classList.toggle('paused', !playing);
     if (liveText) {
       var parts = ['SuenaCast'];
-      if (source) parts.push(source);
+      if (source && display.showSource) parts.push(source);
       parts.push(playing ? 'En vivo' : 'Pausado');
       liveText.textContent = parts.join(' · ');
     }
@@ -205,6 +223,8 @@
       showTrack();
     } else if (event.data.type === 'WEATHER') {
       renderWeather(event.data);
+    } else if (event.data.type === 'DISPLAY') {
+      applyDisplay(event.data);
     }
   });
 

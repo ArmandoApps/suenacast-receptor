@@ -46,6 +46,23 @@
     background: radial-gradient(circle at center, rgba(20, 17, 29, 0.22) 0%, rgba(16, 13, 24, 0.72) 100%);
     pointer-events: none;
   }
+  #night-dim {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.56);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+    z-index: 5;
+  }
+  body.night-dim #night-dim { opacity: 1; }
+  body.hide-clock #top-clock,
+  body.hide-clock #idle-time,
+  body.hide-clock #idle-date { visibility: hidden; }
+  body.clock-only #idle { display: block !important; }
+  body.clock-only #now-playing { display: none !important; }
+  body.clock-only #bg-cover { opacity: 0 !important; }
+  body.clock-only #top-clock { opacity: 0 !important; }
   #shell {
     position: relative;
     z-index: 1;
@@ -254,6 +271,7 @@
 <div id="bg-cover"></div>
 <div id="bg-ambient"></div>
 <div id="bg-vignette"></div>
+<div id="night-dim"></div>
 <div id="shell">
   <div id="top-bar">
     <div id="top-left">

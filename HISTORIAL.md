@@ -9,6 +9,14 @@ El respaldo de cada versión es su etiqueta de git; además, `versiones/` guarda
 - **Sacar una versión nueva:** anota aquí los cambios, crea el `.zip`, haz un commit con la etiqueta `v<versión>`
   y sube todo a GitHub: `git push github main v<versión>`.
 
+## 1.7.0 · código 8 · 2026-12-31
+
+- Opciones de pantalla enviadas desde SuenaCast 1.14.0 (`DISPLAY`):
+  - Mostrar u ocultar reloj y programa fuente.
+  - Modo «Solo reloj y clima».
+  - Modo noche (atenuar el brillo de la pantalla).
+  - Unidad de temperatura `°C` o `°F`.
+
 ## 1.6.0 · código 7 · 2026-12-31
 
 - Clima centrado en la barra superior (queda arriba al centro tanto con canción como en la vista de espera).
