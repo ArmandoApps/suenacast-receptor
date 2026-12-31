@@ -3,6 +3,41 @@
 // parlante: se avisa a SuenaCast en el PC, que pulsa la tecla multimedia correspondiente.
 (function () {
   'use strict';
+
+  // Reloj y desplazamiento suave funcionan incluso fuera del SDK, para que la TV siempre tenga hora.
+  var clockTime = document.getElementById('clock-time');
+  var clockDate = document.getElementById('clock-date');
+  var idleTime = document.getElementById('idle-time');
+  var idleDate = document.getElementById('idle-date');
+  var shell = document.getElementById('shell');
+
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function updateClock() {
+    var now = new Date();
+    var hhmm = pad(now.getHours()) + ':' + pad(now.getMinutes());
+    var dateText = '';
+    try {
+      dateText = now.toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long' });
+    } catch (e) {
+      dateText = pad(now.getDate()) + '/' + pad(now.getMonth() + 1);
+    }
+    if (clockTime) clockTime.textContent = hhmm;
+    if (clockDate) clockDate.textContent = dateText;
+    if (idleTime) idleTime.textContent = hhmm;
+    if (idleDate) idleDate.textContent = dateText;
+  }
+  updateClock();
+  setInterval(updateClock, 15000);
+
+  // Desplazamiento mínimo para cuidar pantallas OLED/LED si la música queda puesta por horas.
+  var shiftStep = 0;
+  var shifts = [[0, 0], [5, 3], [2, -5], [-5, -2], [-3, 5]];
+  setInterval(function () {
+    if (!shell) return;
+    shiftStep = (shiftStep + 1) % shifts.length;
+    shell.style.transform = 'translate(' + shifts[shiftStep][0] + 'px, ' + shifts[shiftStep][1] + 'px)';
+  }, 180000);
+
   if (!window.cast || !cast.framework) return; // sin internet o fuera de un equipo Cast
 
   // Debe ser igual a NsSuenaCast en CastClient.cs.
@@ -46,11 +81,21 @@
   var albumEl = document.getElementById('track-album');
   var coverWrap = document.getElementById('cover-wrap');
   var coverEl = document.getElementById('cover');
+  var bgCover = document.getElementById('bg-cover');
+
+  var track = null;
+  var currentCover = '';
+  function text(value) { return typeof value === 'string' ? value.trim() : ''; }
+  function validImage(url) { return /^https?:\/\//.test(url) ? url : ''; }
 
   function setCoverVisible(visible) {
     if (!coverWrap) return;
     coverWrap.classList.toggle('visible', visible);
     document.body.classList.toggle('no-cover', !visible);
+    document.body.classList.toggle('has-cover', visible);
+    if (bgCover) {
+      bgCover.style.backgroundImage = visible && currentCover ? 'url("' + currentCover.replace(/"/g, '%22') + '")' : '';
+    }
   }
   if (coverEl) {
     coverEl.addEventListener('load', function () { setCoverVisible(true); });
@@ -60,11 +105,6 @@
 
   // Canción que informa SuenaCast. Se cambian los datos en el teléfono y también en la pantalla de la TV:
   // el audio sigue igual. La carátula es una dirección del PC en la red local; por esta página no pasa.
-  var track = null;
-  var currentCover = '';
-  function text(value) { return typeof value === 'string' ? value.trim() : ''; }
-  function validImage(url) { return /^https?:\/\//.test(url) ? url : ''; }
-
   function renderScreen() {
     if (!titleEl || !artistEl || !albumEl) return;
     var title = track ? text(track.title) : '';

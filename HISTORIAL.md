@@ -9,6 +9,13 @@ El respaldo de cada versión es su etiqueta de git; además, `versiones/` guarda
 - **Sacar una versión nueva:** anota aquí los cambios, crea el `.zip`, haz un commit con la etiqueta `v<versión>`
   y sube todo a los dos: `git push github main v<versión>` y `git push origin main v<versión>`.
 
+## 1.3.0 · código 4 · 2026-12-31
+
+- Reloj y fecha en la esquina superior derecha cuando suena una canción, y reloj grande cuando no hay canción.
+- Fondo ambiental sutil con la carátula difuminada detrás del texto.
+- Indicador discreto «SuenaCast · En vivo» arriba a la izquierda.
+- Desplazamiento mínimo cada 3 minutos para cuidar pantallas OLED o LED.
+
 ## 1.2.0 · código 3 · 2026-12-31
 
 - Muestra en la pantalla (TVs) la canción, el artista, el álbum y la carátula que informa SuenaCast.

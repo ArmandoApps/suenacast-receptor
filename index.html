@@ -15,27 +15,113 @@
     font-family: "Segoe UI", Roboto, sans-serif;
     overflow: hidden;
   }
-  body {
+  #bg-cover {
+    position: fixed;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(52px) saturate(1.15) brightness(0.32);
+    transform: scale(1.16);
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    pointer-events: none;
+  }
+  body.has-track.has-cover #bg-cover { opacity: 1; }
+  #bg-vignette {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(20, 17, 29, 0.25) 0%, rgba(16, 13, 24, 0.72) 100%);
+    pointer-events: none;
+  }
+  #shell {
+    position: relative;
+    z-index: 1;
+    height: 100%;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
+    padding: 5vh 6vw 4vh;
+    box-sizing: border-box;
+    transition: transform 4s ease;
+  }
+  #top-bar {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  #live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e4dff4;
+    font-size: clamp(13px, 1.8vmin, 17px);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  #live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #b79cff;
+    box-shadow: 0 0 10px rgba(183, 156, 255, 0.9);
+  }
+  #top-clock {
+    text-align: right;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  body.has-track #top-clock { opacity: 1; }
+  #clock-time {
+    font-size: clamp(22px, 3.2vmin, 34px);
+    font-weight: 600;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+    color: #f1eff8;
+  }
+  #clock-date {
+    margin-top: 2px;
+    font-size: clamp(12px, 1.6vmin, 16px);
+    color: #b8b4c6;
+    text-transform: capitalize;
+  }
+  #stage {
+    flex: 1;
+    display: flex;
     align-items: center;
     justify-content: center;
-    padding: 6vh 7vw;
-    box-sizing: border-box;
+    min-height: 0;
   }
   #idle {
     text-align: center;
   }
-  #idle h1 {
-    margin: 0 0 8px;
-    font-size: clamp(38px, 6vmin, 64px);
+  #idle-time {
+    font-size: clamp(56px, 13vmin, 128px);
     font-weight: 600;
-    letter-spacing: -0.02em;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    color: #f4f2fa;
+  }
+  #idle-date {
+    margin: 10px 0 34px;
+    font-size: clamp(18px, 2.8vmin, 28px);
+    color: #b8b4c6;
+    text-transform: capitalize;
+  }
+  #idle h1 {
+    margin: 0 0 6px;
+    font-size: clamp(26px, 3.8vmin, 40px);
+    font-weight: 600;
+    letter-spacing: -0.015em;
   }
   #idle p {
     margin: 0;
-    color: #b8b4c6;
-    font-size: clamp(18px, 2.6vmin, 26px);
+    color: #a9a4ba;
+    font-size: clamp(15px, 2.2vmin, 22px);
   }
   #now-playing {
     display: none;
@@ -43,19 +129,19 @@
     justify-content: center;
     gap: clamp(28px, 5vmin, 64px);
     width: 100%;
-    max-width: 1180px;
+    max-width: 1220px;
   }
   body.has-track #idle { display: none; }
   body.has-track #now-playing { display: flex; }
   #cover-wrap {
     display: none;
     flex: 0 0 auto;
-    width: clamp(180px, 38vmin, 380px);
-    height: clamp(180px, 38vmin, 380px);
+    width: clamp(180px, 40vmin, 400px);
+    height: clamp(180px, 40vmin, 400px);
     border-radius: 18px;
     overflow: hidden;
     background: #262136;
-    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
   }
   #cover-wrap.visible { display: block; }
   #cover {
@@ -66,24 +152,16 @@
   }
   #track-info {
     min-width: 0;
-    max-width: 680px;
+    max-width: 700px;
     text-align: left;
   }
   body.no-cover #track-info {
     text-align: center;
-    max-width: 900px;
-  }
-  #track-badge {
-    margin: 0 0 12px;
-    font-size: clamp(14px, 1.9vmin, 18px);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #b79cff;
+    max-width: 920px;
   }
   #track-title {
     margin: 0;
-    font-size: clamp(28px, 5vmin, 56px);
+    font-size: clamp(30px, 5.2vmin, 58px);
     font-weight: 700;
     line-height: 1.12;
     letter-spacing: -0.02em;
@@ -94,9 +172,9 @@
   }
   #track-artist {
     margin: 14px 0 0;
-    font-size: clamp(20px, 3vmin, 34px);
+    font-size: clamp(20px, 3.1vmin, 35px);
     font-weight: 500;
-    color: #d6d1e6;
+    color: #dedae9;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -105,15 +183,14 @@
   #track-album {
     margin: 8px 0 0;
     font-size: clamp(16px, 2.2vmin, 24px);
-    color: #a9a4ba;
+    color: #b4afc4;
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
   footer {
-    position: fixed;
-    bottom: 24px;
+    text-align: center;
     color: #9e99b0;
     font-size: clamp(13px, 1.6vmin, 16px);
     letter-spacing: 0.01em;
@@ -127,20 +204,34 @@
 </style>
 </head>
 <body>
-<div id="idle">
-  <h1>SuenaCast</h1>
-  <p>El audio de tu PC, en tus parlantes</p>
-</div>
-<div id="now-playing">
-  <div id="cover-wrap"><img id="cover" alt="" referrerpolicy="no-referrer"></div>
-  <div id="track-info">
-    <p id="track-badge">SuenaCast</p>
-    <h1 id="track-title"></h1>
-    <p id="track-artist"></p>
-    <p id="track-album"></p>
+<div id="bg-cover"></div>
+<div id="bg-vignette"></div>
+<div id="shell">
+  <div id="top-bar">
+    <div id="live-pill"><span id="live-dot"></span><span>SuenaCast · En vivo</span></div>
+    <div id="top-clock">
+      <div id="clock-time">--:--</div>
+      <div id="clock-date"></div>
+    </div>
   </div>
+  <div id="stage">
+    <div id="idle">
+      <div id="idle-time">--:--</div>
+      <div id="idle-date"></div>
+      <h1>SuenaCast</h1>
+      <p>El audio de tu PC, en tus parlantes</p>
+    </div>
+    <div id="now-playing">
+      <div id="cover-wrap"><img id="cover" alt="" referrerpolicy="no-referrer"></div>
+      <div id="track-info">
+        <h1 id="track-title"></h1>
+        <p id="track-artist"></p>
+        <p id="track-album"></p>
+      </div>
+    </div>
+  </div>
+  <footer>SuenaCast · © 2026 ArmandoApps</footer>
 </div>
-<footer>SuenaCast · © 2026 ArmandoApps</footer>
 <cast-media-player></cast-media-player>
 <!-- Google pide cargar esta librería siempre desde su dirección, sin copiarla. -->
 <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
