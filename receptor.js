@@ -83,53 +83,10 @@
   var coverEl = document.getElementById('cover');
   var bgCover = document.getElementById('bg-cover');
   var liveText = document.getElementById('live-text');
-  var btnPrev = document.getElementById('btn-prev');
-  var btnPlay = document.getElementById('btn-play');
-  var btnNext = document.getElementById('btn-next');
-  var keyToast = document.getElementById('key-toast');
-  var toastTimer = null;
-
-  function flashControl(btn, label) {
-    if (btn) {
-      btn.classList.add('active');
-      setTimeout(function () { btn.classList.remove('active'); }, 260);
-    }
-    if (keyToast && label) {
-      keyToast.textContent = label;
-      keyToast.classList.add('visible');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { keyToast.classList.remove('visible'); }, 2200);
-    }
-  }
-
-  function trigger(action, label) {
-    press(action);
-    var btn = action === 'previous' ? btnPrev : action === 'next' ? btnNext : btnPlay;
-    flashControl(btn, label);
-  }
-
-  if (btnPrev) btnPrev.addEventListener('click', function () { trigger('previous', 'Anterior'); });
-  if (btnPlay) btnPlay.addEventListener('click', function () { trigger('playpause', 'Pausa / Reproducir'); });
-  if (btnNext) btnNext.addEventListener('click', function () { trigger('next', 'Siguiente'); });
-
-  // Prueba de control remoto: si la TV reenvía teclas a la página Cast, se mandan al PC y se muestran.
-  window.addEventListener('keydown', function (e) {
-    var k = e.key || '';
-    var code = e.keyCode || 0;
-    if (k === 'MediaPlayPause' || k === 'MediaPlay' || k === 'MediaPause' || k === ' ' || k === 'Enter' ||
-        code === 179 || code === 13 || code === 32) {
-      trigger('playpause', 'Control remoto: pausa / reproducir (' + (k || code) + ')');
-      e.preventDefault();
-    } else if (k === 'MediaTrackNext' || k === 'ArrowRight' || code === 176 || code === 39) {
-      trigger('next', 'Control remoto: siguiente (' + (k || code) + ')');
-      e.preventDefault();
-    } else if (k === 'MediaTrackPrevious' || k === 'ArrowLeft' || code === 177 || code === 37) {
-      trigger('previous', 'Control remoto: anterior (' + (k || code) + ')');
-      e.preventDefault();
-    } else {
-      flashControl(null, 'Tecla recibida: ' + (k || code));
-    }
-  });
+  var weatherEl = document.getElementById('weather');
+  var weatherIcon = document.getElementById('weather-icon');
+  var weatherTemp = document.getElementById('weather-temp');
+  var weatherCity = document.getElementById('weather-city');
 
   var track = null;
   var currentCover = '';
@@ -151,6 +108,20 @@
     coverEl.addEventListener('error', function () { setCoverVisible(false); });
   }
 
+  function renderWeather(data) {
+    if (!weatherEl || !weatherTemp || !weatherIcon || !weatherCity) return;
+    if (!data || typeof data.temp !== 'number' || !isFinite(data.temp)) {
+      weatherEl.classList.remove('visible');
+      return;
+    }
+    weatherIcon.textContent = text(data.icon);
+    weatherTemp.textContent = Math.round(data.temp) + '°';
+    var city = text(data.city);
+    weatherCity.textContent = city;
+    weatherCity.style.display = city ? '' : 'none';
+    weatherEl.classList.add('visible');
+  }
+
   // Canción que informa SuenaCast. Se cambian los datos en el teléfono y también en la pantalla de la TV:
   // el audio sigue igual. La carátula es una dirección del PC en la red local; por esta página no pasa.
   function renderScreen() {
@@ -162,7 +133,6 @@
     var playing = !track || track.playing !== false;
     document.body.classList.toggle('paused', !playing);
     if (liveText) liveText.textContent = playing ? 'SuenaCast · En vivo' : 'SuenaCast · Pausado';
-    if (btnPlay) btnPlay.textContent = playing ? '❚❚' : '▶';
     // Cuando ningún programa informa una canción, SuenaCast manda «Audio de <PC>» con artista «SuenaCast».
     var isRealTrack = title && !(artist === 'SuenaCast' && !album && !image);
     document.body.classList.toggle('has-track', !!isRealTrack);
@@ -202,9 +172,13 @@
     player.setMediaInformation(media, true);
   }
   context.addCustomMessageListener(CHANNEL, function (event) {
-    if (!event.data || event.data.type !== 'TRACK') return;
-    track = event.data;
-    showTrack();
+    if (!event.data) return;
+    if (event.data.type === 'TRACK') {
+      track = event.data;
+      showTrack();
+    } else if (event.data.type === 'WEATHER') {
+      renderWeather(event.data);
+    }
   });
 
   // Al cargar el audio, la librería recalcula los botones: se vuelven a pedir.

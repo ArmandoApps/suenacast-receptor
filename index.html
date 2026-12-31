@@ -30,7 +30,7 @@
   #bg-vignette {
     position: fixed;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(20, 17, 29, 0.25) 0%, rgba(16, 13, 24, 0.72) 100%);
+    background: radial-gradient(circle at center, rgba(20, 17, 29, 0.22) 0%, rgba(16, 13, 24, 0.72) 100%);
     pointer-events: none;
   }
   #shell {
@@ -54,11 +54,11 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 7px 14px;
+    padding: 7px 15px;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.08);
     color: #e4dff4;
-    font-size: clamp(13px, 1.8vmin, 17px);
+    font-size: clamp(14px, 1.9vmin, 18px);
     font-weight: 500;
     letter-spacing: 0.02em;
   }
@@ -74,6 +74,30 @@
     background: #f0b35a;
     box-shadow: 0 0 10px rgba(240, 179, 90, 0.85);
   }
+  #top-right {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    text-align: right;
+  }
+  #weather {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #f1eff8;
+    font-variant-numeric: tabular-nums;
+  }
+  #weather.visible { display: inline-flex; }
+  #weather-icon { font-size: clamp(18px, 2.6vmin, 26px); line-height: 1; }
+  #weather-temp { font-size: clamp(18px, 2.6vmin, 26px); font-weight: 600; line-height: 1; }
+  #weather-city {
+    font-size: clamp(12px, 1.5vmin, 15px);
+    color: #c2bdd1;
+    margin-left: 2px;
+  }
   #top-clock {
     text-align: right;
     opacity: 0;
@@ -81,7 +105,7 @@
   }
   body.has-track #top-clock { opacity: 1; }
   #clock-time {
-    font-size: clamp(22px, 3.2vmin, 34px);
+    font-size: clamp(24px, 3.4vmin, 38px);
     font-weight: 600;
     line-height: 1.05;
     font-variant-numeric: tabular-nums;
@@ -89,7 +113,7 @@
   }
   #clock-date {
     margin-top: 2px;
-    font-size: clamp(12px, 1.6vmin, 16px);
+    font-size: clamp(13px, 1.7vmin, 17px);
     color: #b8b4c6;
     text-transform: capitalize;
   }
@@ -104,7 +128,7 @@
     text-align: center;
   }
   #idle-time {
-    font-size: clamp(56px, 13vmin, 128px);
+    font-size: clamp(64px, 14vmin, 144px);
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.03em;
@@ -112,41 +136,41 @@
     color: #f4f2fa;
   }
   #idle-date {
-    margin: 10px 0 34px;
-    font-size: clamp(18px, 2.8vmin, 28px);
+    margin: 12px 0 36px;
+    font-size: clamp(20px, 3vmin, 32px);
     color: #b8b4c6;
     text-transform: capitalize;
   }
   #idle h1 {
     margin: 0 0 6px;
-    font-size: clamp(26px, 3.8vmin, 40px);
+    font-size: clamp(28px, 4.2vmin, 44px);
     font-weight: 600;
     letter-spacing: -0.015em;
   }
   #idle p {
     margin: 0;
     color: #a9a4ba;
-    font-size: clamp(15px, 2.2vmin, 22px);
+    font-size: clamp(16px, 2.4vmin, 24px);
   }
   #now-playing {
     display: none;
     align-items: center;
     justify-content: center;
-    gap: clamp(28px, 5vmin, 64px);
+    gap: clamp(32px, 5.5vmin, 72px);
     width: 100%;
-    max-width: 1220px;
+    max-width: 1380px;
   }
   body.has-track #idle { display: none; }
   body.has-track #now-playing { display: flex; }
   #cover-wrap {
     display: none;
     flex: 0 0 auto;
-    width: clamp(180px, 40vmin, 400px);
-    height: clamp(180px, 40vmin, 400px);
-    border-radius: 18px;
+    width: clamp(220px, 48vmin, 480px);
+    height: clamp(220px, 48vmin, 480px);
+    border-radius: 22px;
     overflow: hidden;
     background: #262136;
-    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+    box-shadow: 0 28px 72px rgba(0, 0, 0, 0.55);
   }
   #cover-wrap.visible { display: block; }
   #cover {
@@ -157,18 +181,18 @@
   }
   #track-info {
     min-width: 0;
-    max-width: 700px;
+    max-width: 780px;
     text-align: left;
   }
   body.no-cover #track-info {
     text-align: center;
-    max-width: 920px;
+    max-width: 1020px;
   }
   #track-title {
     margin: 0;
-    font-size: clamp(30px, 5.2vmin, 58px);
+    font-size: clamp(34px, 6.2vmin, 70px);
     font-weight: 700;
-    line-height: 1.12;
+    line-height: 1.1;
     letter-spacing: -0.02em;
     display: -webkit-box;
     -webkit-line-clamp: 3;
@@ -176,8 +200,8 @@
     overflow: hidden;
   }
   #track-artist {
-    margin: 14px 0 0;
-    font-size: clamp(20px, 3.1vmin, 35px);
+    margin: 18px 0 0;
+    font-size: clamp(24px, 3.8vmin, 42px);
     font-weight: 500;
     color: #dedae9;
     display: -webkit-box;
@@ -186,52 +210,14 @@
     overflow: hidden;
   }
   #track-album {
-    margin: 8px 0 0;
-    font-size: clamp(16px, 2.2vmin, 24px);
+    margin: 10px 0 0;
+    font-size: clamp(18px, 2.6vmin, 28px);
     color: #b4afc4;
     display: -webkit-box;
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  #controls {
-    display: inline-flex;
-    align-items: center;
-    gap: 14px;
-    margin-top: 24px;
-  }
-  body.no-cover #controls {
-    justify-content: center;
-  }
-  .ctrl-btn {
-    width: clamp(42px, 5.2vmin, 52px);
-    height: clamp(42px, 5.2vmin, 52px);
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(255, 255, 255, 0.08);
-    color: #e9e4f6;
-    font-size: clamp(16px, 2.2vmin, 20px);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0;
-    cursor: pointer;
-    transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
-  }
-  .ctrl-btn.active {
-    background: rgba(183, 156, 255, 0.36);
-    border-color: #b79cff;
-    transform: scale(1.1);
-  }
-  #key-toast {
-    margin-top: 10px;
-    min-height: 18px;
-    font-size: clamp(12px, 1.5vmin, 15px);
-    color: #c8beea;
-    opacity: 0;
-    transition: opacity 0.25s ease;
-  }
-  #key-toast.visible { opacity: 1; }
   footer {
     text-align: center;
     color: #9e99b0;
@@ -252,9 +238,16 @@
 <div id="shell">
   <div id="top-bar">
     <div id="live-pill"><span id="live-dot"></span><span id="live-text">SuenaCast · En vivo</span></div>
-    <div id="top-clock">
-      <div id="clock-time">--:--</div>
-      <div id="clock-date"></div>
+    <div id="top-right">
+      <div id="weather">
+        <span id="weather-icon"></span>
+        <span id="weather-temp"></span>
+        <span id="weather-city"></span>
+      </div>
+      <div id="top-clock">
+        <div id="clock-time">--:--</div>
+        <div id="clock-date"></div>
+      </div>
     </div>
   </div>
   <div id="stage">
@@ -270,12 +263,6 @@
         <h1 id="track-title"></h1>
         <p id="track-artist"></p>
         <p id="track-album"></p>
-        <div id="controls" aria-label="Controles">
-          <button id="btn-prev" class="ctrl-btn" type="button" aria-label="Anterior">⏮</button>
-          <button id="btn-play" class="ctrl-btn" type="button" aria-label="Pausa o reproducir">❚❚</button>
-          <button id="btn-next" class="ctrl-btn" type="button" aria-label="Siguiente">⏭</button>
-        </div>
-        <div id="key-toast"></div>
       </div>
     </div>
   </div>

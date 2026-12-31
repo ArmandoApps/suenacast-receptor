@@ -9,6 +9,12 @@ El respaldo de cada versión es su etiqueta de git; además, `versiones/` guarda
 - **Sacar una versión nueva:** anota aquí los cambios, crea el `.zip`, haz un commit con la etiqueta `v<versión>`
   y sube todo a GitHub: `git push github main v<versión>`.
 
+## 1.5.0 · código 6 · 2026-12-31
+
+- Se quitan los botones y la escucha del control remoto (no llegaban desde la TV).
+- Carátula y textos un poco más grandes para leerlos mejor desde lejos.
+- Muestra temperatura, ícono y ciudad junto al reloj cuando SuenaCast (1.12.0 o posterior) los envía.
+
 ## 1.4.0 · código 5 · 2026-12-31
 
 - Muestra el estado **«En vivo»** o **«Pausado»** según lo que informe SuenaCast (1.11.1 o posterior).
