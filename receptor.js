@@ -82,6 +82,54 @@
   var coverWrap = document.getElementById('cover-wrap');
   var coverEl = document.getElementById('cover');
   var bgCover = document.getElementById('bg-cover');
+  var liveText = document.getElementById('live-text');
+  var btnPrev = document.getElementById('btn-prev');
+  var btnPlay = document.getElementById('btn-play');
+  var btnNext = document.getElementById('btn-next');
+  var keyToast = document.getElementById('key-toast');
+  var toastTimer = null;
+
+  function flashControl(btn, label) {
+    if (btn) {
+      btn.classList.add('active');
+      setTimeout(function () { btn.classList.remove('active'); }, 260);
+    }
+    if (keyToast && label) {
+      keyToast.textContent = label;
+      keyToast.classList.add('visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { keyToast.classList.remove('visible'); }, 2200);
+    }
+  }
+
+  function trigger(action, label) {
+    press(action);
+    var btn = action === 'previous' ? btnPrev : action === 'next' ? btnNext : btnPlay;
+    flashControl(btn, label);
+  }
+
+  if (btnPrev) btnPrev.addEventListener('click', function () { trigger('previous', 'Anterior'); });
+  if (btnPlay) btnPlay.addEventListener('click', function () { trigger('playpause', 'Pausa / Reproducir'); });
+  if (btnNext) btnNext.addEventListener('click', function () { trigger('next', 'Siguiente'); });
+
+  // Prueba de control remoto: si la TV reenvía teclas a la página Cast, se mandan al PC y se muestran.
+  window.addEventListener('keydown', function (e) {
+    var k = e.key || '';
+    var code = e.keyCode || 0;
+    if (k === 'MediaPlayPause' || k === 'MediaPlay' || k === 'MediaPause' || k === ' ' || k === 'Enter' ||
+        code === 179 || code === 13 || code === 32) {
+      trigger('playpause', 'Control remoto: pausa / reproducir (' + (k || code) + ')');
+      e.preventDefault();
+    } else if (k === 'MediaTrackNext' || k === 'ArrowRight' || code === 176 || code === 39) {
+      trigger('next', 'Control remoto: siguiente (' + (k || code) + ')');
+      e.preventDefault();
+    } else if (k === 'MediaTrackPrevious' || k === 'ArrowLeft' || code === 177 || code === 37) {
+      trigger('previous', 'Control remoto: anterior (' + (k || code) + ')');
+      e.preventDefault();
+    } else {
+      flashControl(null, 'Tecla recibida: ' + (k || code));
+    }
+  });
 
   var track = null;
   var currentCover = '';
@@ -111,6 +159,10 @@
     var artist = track ? text(track.artist) : '';
     var album = track ? text(track.album) : '';
     var image = track ? validImage(text(track.image)) : '';
+    var playing = !track || track.playing !== false;
+    document.body.classList.toggle('paused', !playing);
+    if (liveText) liveText.textContent = playing ? 'SuenaCast · En vivo' : 'SuenaCast · Pausado';
+    if (btnPlay) btnPlay.textContent = playing ? '❚❚' : '▶';
     // Cuando ningún programa informa una canción, SuenaCast manda «Audio de <PC>» con artista «SuenaCast».
     var isRealTrack = title && !(artist === 'SuenaCast' && !album && !image);
     document.body.classList.toggle('has-track', !!isRealTrack);

@@ -1,13 +1,20 @@
 # Historial del reproductor de SuenaCast
 
-Se publica en GitHub Pages (remoto `github`), que es la dirección que usan los parlantes. GitLab Pages (remoto `origin`,
-`.gitlab-ci.yml`) queda como respaldo. En ambos, al subir un cambio a `main` la página se actualiza sola.
+Se publica en GitHub Pages (remoto `github`), que es la dirección que usan los parlantes. Al subir un cambio a `main` la
+página se actualiza sola. (GitLab Pages quedó sin uso desde 2026-12-31.)
 El respaldo de cada versión es su etiqueta de git; además, `versiones/` guarda un `.zip` con lo publicado
 (no va a git): `suenacast-receptor-v<versión>-<código>.zip`.
 
-- **Volver a una versión anterior:** `git checkout v1.0.0 -- index.html receptor.js`, luego un commit nuevo y `git push`.
+- **Volver a una versión anterior:** `git checkout v1.0.0 -- index.html receptor.js`, luego un commit nuevo y `git push github main`.
 - **Sacar una versión nueva:** anota aquí los cambios, crea el `.zip`, haz un commit con la etiqueta `v<versión>`
-  y sube todo a los dos: `git push github main v<versión>` y `git push origin main v<versión>`.
+  y sube todo a GitHub: `git push github main v<versión>`.
+
+## 1.4.0 · código 5 · 2026-12-31
+
+- Muestra el estado **«En vivo»** o **«Pausado»** según lo que informe SuenaCast (1.11.1 o posterior).
+- Agrega botones discretos (anterior, pausa/reproducir y siguiente) y escucha teclas del control remoto de la TV, con un aviso
+  breve al recibir una tecla para poder probar si la TV las reenvía.
+- Desde esta versión solo se publica en GitHub.
 
 ## 1.3.0 · código 4 · 2026-12-31
 
