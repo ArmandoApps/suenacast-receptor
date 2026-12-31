@@ -76,6 +76,7 @@
   });
 
   // Elementos de la pantalla (se ven en TVs y pantallas con navegador).
+  var nowPlayingEl = document.getElementById('now-playing');
   var titleEl = document.getElementById('track-title');
   var artistEl = document.getElementById('track-artist');
   var albumEl = document.getElementById('track-album');
@@ -90,6 +91,8 @@
 
   var track = null;
   var currentCover = '';
+  var currentTrackKey = '';
+  var fadeTimer = null;
   function text(value) { return typeof value === 'string' ? value.trim() : ''; }
   function validImage(url) { return /^https?:\/\//.test(url) ? url : ''; }
 
@@ -122,26 +125,7 @@
     weatherEl.classList.add('visible');
   }
 
-  // Canción que informa SuenaCast. Se cambian los datos en el teléfono y también en la pantalla de la TV:
-  // el audio sigue igual. La carátula es una dirección del PC en la red local; por esta página no pasa.
-  function renderScreen() {
-    if (!titleEl || !artistEl || !albumEl) return;
-    var title = track ? text(track.title) : '';
-    var artist = track ? text(track.artist) : '';
-    var album = track ? text(track.album) : '';
-    var image = track ? validImage(text(track.image)) : '';
-    var playing = !track || track.playing !== false;
-    document.body.classList.toggle('paused', !playing);
-    if (liveText) liveText.textContent = playing ? 'SuenaCast · En vivo' : 'SuenaCast · Pausado';
-    // Cuando ningún programa informa una canción, SuenaCast manda «Audio de <PC>» con artista «SuenaCast».
-    var isRealTrack = title && !(artist === 'SuenaCast' && !album && !image);
-    document.body.classList.toggle('has-track', !!isRealTrack);
-    if (!isRealTrack) {
-      currentCover = '';
-      if (coverEl) coverEl.removeAttribute('src');
-      setCoverVisible(false);
-      return;
-    }
+  function applyTrackContent(title, artist, album, image) {
     titleEl.textContent = title;
     artistEl.textContent = artist;
     artistEl.style.display = artist ? '' : 'none';
@@ -155,6 +139,49 @@
       currentCover = image;
       setCoverVisible(false);
       coverEl.src = image;
+    }
+  }
+
+  // Canción que informa SuenaCast. Se cambian los datos en el teléfono y también en la pantalla de la TV:
+  // el audio sigue igual. La carátula es una dirección del PC en la red local; por esta página no pasa.
+  function renderScreen() {
+    if (!titleEl || !artistEl || !albumEl) return;
+    var title = track ? text(track.title) : '';
+    var artist = track ? text(track.artist) : '';
+    var album = track ? text(track.album) : '';
+    var image = track ? validImage(text(track.image)) : '';
+    var source = track ? text(track.source) : '';
+    var playing = !track || track.playing !== false;
+    document.body.classList.toggle('paused', !playing);
+    if (liveText) {
+      var parts = ['SuenaCast'];
+      if (source) parts.push(source);
+      parts.push(playing ? 'En vivo' : 'Pausado');
+      liveText.textContent = parts.join(' · ');
+    }
+    // Cuando ningún programa informa una canción, SuenaCast manda «Audio de <PC>» con artista «SuenaCast».
+    var isRealTrack = title && !(artist === 'SuenaCast' && !album && !image);
+    document.body.classList.toggle('has-track', !!isRealTrack);
+    if (!isRealTrack) {
+      currentTrackKey = '';
+      currentCover = '';
+      if (coverEl) coverEl.removeAttribute('src');
+      setCoverVisible(false);
+      return;
+    }
+    var nextKey = title + '\n' + artist + '\n' + album;
+    var changedSong = currentTrackKey !== '' && currentTrackKey !== nextKey;
+    currentTrackKey = nextKey;
+    clearTimeout(fadeTimer);
+    if (changedSong && nowPlayingEl) {
+      nowPlayingEl.classList.add('changing');
+      fadeTimer = setTimeout(function () {
+        applyTrackContent(title, artist, album, image);
+        nowPlayingEl.classList.remove('changing');
+      }, 240);
+    } else {
+      applyTrackContent(title, artist, album, image);
+      if (nowPlayingEl) nowPlayingEl.classList.remove('changing');
     }
   }
 

@@ -9,6 +9,13 @@ El respaldo de cada versión es su etiqueta de git; además, `versiones/` guarda
 - **Sacar una versión nueva:** anota aquí los cambios, crea el `.zip`, haz un commit con la etiqueta `v<versión>`
   y sube todo a GitHub: `git push github main v<versión>`.
 
+## 1.6.0 · código 7 · 2026-12-31
+
+- Clima centrado en la barra superior (queda arriba al centro tanto con canción como en la vista de espera).
+- Fundido suave al cambiar de canción.
+- Muestra el programa fuente (por ejemplo, Plexamp o Spotify) junto a «En vivo» cuando SuenaCast lo informa.
+- Brillo ambiental muy suave en la pantalla de espera.
+
 ## 1.5.0 · código 6 · 2026-12-31
 
 - Se quitan los botones y la escucha del control remoto (no llegaban desde la TV).
